@@ -1,0 +1,344 @@
+{
+  "version": "v0.4",
+  "project": {
+    "name": "Finite-Temperature Pair Order and Superfluid Stiffness in the Doped Attractive Fermi–Hubbard Model",
+    "description": "We formally prove finite-temperature on-site s-wave pairing order and positive superfluid stiffness in the doped (away from half filling) attractive nearest-neighbor Fermi–Hubbard model H = -t ∑_{⟨x,y⟩,σ} (c_{xσ}† c_{yσ} + c_{yσ}† c_{xσ}) - U ∑_x n_{x↑} n_{x↓} - μ_d N (t, U > 0) on two-dimensional periodic square tori (ℤ/Lℤ)² and three-dimensional periodic simple cubic tori (ℤ/Lℤ)³ of arbitrary integer side length L = l + 4 ≥ 4 (odd and even alike), in the full 4^{L^d}-dimensional grand-canonical Gibbs trace without particle-number or spin-imbalance projections. Setting the pair-hopping energy scale J = 2t²/U, chemical potential μ_d = -U/2 + (ν - 4d)J/2, interparticle length scale s = ⌈K/√ν⌉, density scales ρ₃ = ν and ρ₂ = ν log s, threshold D_K = 10²⁴ + 128·256(K + 1)², and layer factors b₃ = 128s, b₂ = 1, we certify three public comparison targets in Challenge.lean and Solution.lean: (1) AH.fermions verifies both canonical anticommutation relations {c_{xs}, c_{yr}} = 0 and {c_{xs}, c_{yr}†} = δ_{xy}δ_{sr} for the real Jordan–Wigner Fock-space representation on every finite type X; (2) AH.peierls_response verifies real symmetry of H, strict positivity of Z, exact agreement of the complex twisted Hamiltonian with equal single-electron Peierls phases exp(±iφ/(2L)) for both spins along positive hops of axis i, Hermiticity and strictly positive real exponential trace at every twist angle, vanishing first derivative of the twisted free energy F_i(φ) = -β⁻¹ log Tr exp(-β H_i(φ)) at φ = 0, and existence of the second derivative defining the pair helicity modulus Υ_{d,L,i} = (L²/V) F_i''(0) for every β > 0; (3) AH.paired_phases proves that for every K ≥ 10²⁵ there exist c₃, c₂ > 0, α ∈ (0, 1), and ν₀ > 0 such that for every ν ∈ (0, ν₀] there exists a common positive hopping ratio ε > 0 for both dimensions so that whenever t, U > 0 satisfy t/U < ε, for all sufficiently large integer side lengths L = l + 4 (temperature-independently) and every inverse temperature β satisfying ν(βJ) ≥ D_K, the electron density lies strictly away from half filling (ρ_d/1,600,000 ≤ ⟨N⟩/V ≤ 525,000 ρ_d and ⟨N⟩/V < 1/2), the three-dimensional on-site pair correlation G(x, y) = ⟨b_x† b_y⟩ (b_x = c_{x↓} c_{x↑}) and spatially uniform pair mode density m_L = V⁻² ∑_{x,y} G(x, y) satisfy G(x, y) ≥ c₃ ν^{3/2} and m_L ≥ c₃ ν^{3/2} (off-diagonal long-range order), the two-dimensional pair correlation satisfies the two-sided algebraic bounds c₂ ν (1 + R(y - x))^{-α} ≤ G(x, y) ≤ 1,200,000 ρ₂ (1 + R(y - x))^{-1/(16,000,000,000 β J ρ₂)} in the periodic maximum distance R, and along every coordinate axis i the pair helicity modulus satisfies (256 b_d β)⁻¹ - 65,536 J L^d 2^{-L} ≤ Υ_{d,L,i} ≤ C_d J ρ_d (C₃ = 160,000,000, C₂ = 110,000,000). Consequently, at each fixed finite β in the window, for all sufficiently large L the pair stiffness obeys the strictly positive volume-independent lower bounds Υ_{3,L,i} ≥ (512 b₃ β)⁻¹ > 0 and Υ_{2,L,i} ≥ (512 β)⁻¹ > 0 on all axes, while in two dimensions the uniform pair mode occupation N_{0,L} = V m_L diverges to +∞ as m_L → 0. All three targets are proved in Lean 4.36.0 using only Lean's three standard axioms and are verified on Linux by both Lean's default kernel and con-ron.",
+    "authors": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "responsible_maintainers": [
+      {
+        "name": "Kou Misaki",
+        "github": "takkyu2",
+        "orcid": "0009-0002-7439-7066"
+      }
+    ],
+    "license": "Apache-2.0"
+  },
+  "repository": {
+    "role": "substantive-development"
+  },
+  "sources": [
+    {
+      "title": "Finite-Temperature Pair Order and Superfluid Stiffness in the Doped Attractive Fermi–Hubbard Model",
+      "authors": [
+        {
+          "name": "Kou Misaki",
+          "github": "takkyu2",
+          "orcid": "0009-0002-7439-7066"
+        }
+      ],
+      "type": "original-proof",
+      "relationship": "other",
+      "note": "Self-contained formal proof in Lean 4.36.0 establishing finite-temperature three-dimensional on-site pair ODLRO, two-dimensional algebraic upper and lower pair correlation bounds with diverging uniform-mode occupation and vanishing condensate fraction, and volume-uniform positive pair superfluid stiffness along every axis in both dimensions for the doped attractive Fermi–Hubbard model on periodic tori of arbitrary integer side length L ≥ 4. See docs/Proof.md and docs/Modules.md."
+    },
+    {
+      "title": "Concept of Off-Diagonal Long-Range Order and the Quantum Phases of Liquid He and of Superconductors",
+      "authors": [
+        {
+          "name": "C. N. Yang"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.34.694",
+      "location": "Reviews of Modern Physics 34, 694–704 (1962)",
+      "note": "Foundational characterization of off-diagonal long-range order for fermion pairs. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Electron Correlations in Narrow Energy Bands",
+      "authors": [
+        {
+          "name": "J. Hubbard"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1098/rspa.1963.0204",
+      "location": "Proceedings of the Royal Society of London A 276, 238–257 (1963)",
+      "note": "Foundational lattice-fermion Hamiltonian. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Destruction of Long-Range Order in One-Dimensional and Two-Dimensional Systems Possessing a Continuous Symmetry Group. II. Quantum Systems",
+      "authors": [
+        {
+          "name": "V. L. Berezinskii"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "location": "Soviet Physics JETP 34, 610–616 (1972)",
+      "note": "Foundational theory of two-dimensional algebraic quasi-long-range order in quantum U(1) systems. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Ordering, metastability and phase transitions in two-dimensional systems",
+      "authors": [
+        {
+          "name": "J. M. Kosterlitz"
+        },
+        {
+          "name": "D. J. Thouless"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/0022-3719/6/7/010",
+      "location": "Journal of Physics C: Solid State Physics 6, 1181–1203 (1973)",
+      "note": "Foundational theory of two-dimensional algebraic order and superfluidity. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Helicity Modulus, Superfluidity, and Scaling in Isotropic Systems",
+      "authors": [
+        {
+          "name": "Michael E. Fisher"
+        },
+        {
+          "name": "Michael N. Barber"
+        },
+        {
+          "name": "David Jasnow"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevA.8.1111",
+      "location": "Physical Review A 8, 1111–1124 (1973)",
+      "note": "Definition of the helicity modulus via boundary phase twists. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Bose condensation in an attractive fermion gas: From weak to strong coupling superconductivity",
+      "authors": [
+        {
+          "name": "P. Nozières"
+        },
+        {
+          "name": "S. Schmitt-Rink"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1007/BF00683774",
+      "location": "Journal of Low Temperature Physics 59, 195–211 (1985)",
+      "note": "Physical background on the strong-coupling tightly bound pair regime of attractive fermions. No theorem from this paper is assumed."
+    },
+    {
+      "title": "Two theorems on the Hubbard model",
+      "authors": [
+        {
+          "name": "Elliott H. Lieb"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.62.1201",
+      "location": "Physical Review Letters 62, 1201–1204 (1989)",
+      "note": "Foundational spin-reflection-positivity theorem for the attractive Hubbard ground state (unique spin singlet for every even electron number). Here we prove finite-temperature pairing order and positive stiffness away from half filling without reflection positivity."
+    },
+    {
+      "title": "η pairing and off-diagonal long-range order in a Hubbard model",
+      "authors": [
+        {
+          "name": "C. N. Yang"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.63.2144",
+      "location": "Physical Review Letters 63, 2144–2147 (1989)",
+      "note": "Exact η-pairing excited eigenstates with ODLRO. Here we establish thermal equilibrium ODLRO in the grand-canonical Gibbs state at uniform (zero) momentum."
+    },
+    {
+      "title": "Rigorous bounds on the susceptibilities of the Hubbard model",
+      "authors": [
+        {
+          "name": "Kenn Kubo"
+        },
+        {
+          "name": "Tatsuya Kishi"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevB.41.4866",
+      "location": "Physical Review B 41, 4866–4868 (1990)",
+      "note": "Reflection-positivity susceptibility bounds in the half-filled attractive Hubbard model. Here the chemical potential is tuned away from half filling (⟨N⟩/V < 1/2), where half-filled reflection positivity fails."
+    },
+    {
+      "title": "Superconductivity in narrow-band systems with local nonretarded attractive interactions",
+      "authors": [
+        {
+          "name": "R. Micnas"
+        },
+        {
+          "name": "J. Ranninger"
+        },
+        {
+          "name": "S. Robaszkiewicz"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/RevModPhys.62.113",
+      "location": "Reviews of Modern Physics 62, 113–171 (1990)",
+      "note": "Comprehensive physical review of the attractive Hubbard model and its strong-coupling hard-core boson mapping at energy scale J = 2t²/U. All estimates here are proved directly in the full microscopic fermionic model."
+    },
+    {
+      "title": "Decay of superconducting and magnetic correlations in one- and two-dimensional Hubbard models",
+      "authors": [
+        {
+          "name": "Tohru Koma"
+        },
+        {
+          "name": "Hal Tasaki"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.68.3248",
+      "location": "Physical Review Letters 68, 3248–3251 (1992); arXiv:cond-mat/9709068",
+      "note": "Antecedent for finite-temperature power-law upper bounds on superconducting correlations in two-dimensional Hubbard models via complex occupation-field conjugation. Both the all-temperature bound (Pairing/Planar.lean) and the dilute-prefactor bound with pair scale J = 2t²/U (Pairing/UpperPlane.lean) are proved directly in Lean."
+    },
+    {
+      "title": "Exact demonstration of off-diagonal long-range order in the ground state of a Hubbard model",
+      "authors": [
+        {
+          "name": "Shun-Qing Shen"
+        },
+        {
+          "name": "Zhao-Ming Qiu"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1103/PhysRevLett.71.4238",
+      "location": "Physical Review Letters 71, 4238–4240 (1993)",
+      "note": "Ground-state ODLRO at half filling on bipartite lattices with unequal sublattice sizes. Here we prove positive-temperature ODLRO away from half filling on balanced tori of both parities."
+    },
+    {
+      "title": "Superconductivity and Low Energy Excitations in an Attractive Hubbard Model",
+      "authors": [
+        {
+          "name": "Yukimi Goto"
+        },
+        {
+          "name": "Tohru Koma"
+        },
+        {
+          "name": "Hironobu Yoshida"
+        }
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://doi.org/10.1088/1402-4896/ae8e4a",
+      "location": "Physica Scripta 101, 325218 (2026); arXiv:2509.19780",
+      "note": "Grand-canonical ground-state ODLRO at half filling on imbalanced bipartite lattices and spectral-gap results. Here we work at fixed positive temperature away from half filling on standard square and simple cubic tori."
+    }
+  ],
+  "related_formalizations": [
+    {
+      "id": "https://github.com/takkyu2/quantum-bkt-lean/tree/df28ba81f88ecdfb5dec920e24060fa5fd73487a",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization (Zenodo Concept DOI https://doi.org/10.5281/zenodo.25569339). All 62 modules in QXY/ (providing the two-dimensional multiscale integer-current comparison engine) are included verbatim from quantum-bkt-lean and are transitively imported by Solution.lean. In addition, six generic finite-matrix / torus utility modules in Pairing/{CycleTrace,Pressure,ProductLimit,Shell,SymmetricPart,TraceBoard}.lean adapt corresponding QXY/ helpers. All remaining 2,561 Pairing/ modules—including the fermionic CAR representation, Peierls response, square-completion energy and entropy bounds, variational electronic dressing, dilute two-dimensional upper bound, opposite-spin decay, spacetime determinant representation, local Schur-complement estimates, path erasure and reinsertion, label-assignment reduction, three-dimensional random-path comparison, planar winding stack variance, and final parameter assembly—are original to this development (with Pairing/{Flux,Thermal}.lean adapting matrix-exponential helpers from cubic-bose-hubbard-bec-lean)."
+    },
+    {
+      "id": "https://github.com/takkyu2/cubic-bose-hubbard-bec-lean/tree/7a1e0cbc6633c42036516b65c4211b0ca1f0aad2",
+      "relationship": "adapts",
+      "note": "Companion Apache-2.0 formalization. Matrix-exponential differentiation and trace-variation utilities in Pairing/Flux.lean and Pairing/Thermal.lean adapt BH/Equilibrium.lean and BH/TwoTime.lean from cubic-bose-hubbard-bec-lean."
+    },
+    {
+      "id": "https://github.com/takkyu2/square-xxz-lean/tree/6aba3acc6e205d384d44f62d09d2c8766e296099",
+      "relationship": "other",
+      "note": "Companion Apache-2.0 formalization. The finite-dimensional Lie product limit in Pairing/ProductLimit.lean descends (via quantum-bkt-lean) from XXZ/Gate.lean there."
+    }
+  ],
+  "classification": {
+    "arxiv": [
+      "math-ph",
+      "cond-mat.supr-con",
+      "cond-mat.str-el",
+      "cond-mat.stat-mech"
+    ],
+    "msc2020": [
+      "82B10",
+      "82B20",
+      "82B26",
+      "82D55"
+    ]
+  },
+  "automation": {
+    "methods": [
+      {
+        "method": "agent",
+        "framework": "OpenAI Codex",
+        "tool_setup": "OpenAI Codex with Lean 4.36.0 and Mathlib v4.36.0. The agent constructed the Lean proofs, independent finite-system Python verification scripts, and verification harnesses.",
+        "prompting_notes": "The author specified the microscopic doped attractive Fermi–Hubbard model on 2D and 3D periodic tori, the grand-canonical full-Fock-space observables, the three verification targets (CAR, Peierls response, and simultaneous low-temperature pair order and stiffness), and the verification requirements (zero sorryAx in proofs, standard three axioms only, and dual-kernel acceptance by Lean and con-ron)."
+      }
+    ]
+  },
+  "status": {
+    "scope": "All three comparison targets listed in comparator.json (AH.fermions, AH.peierls_response, AH.paired_phases in Solution.lean) and the complete 2,630-module proof library (2,567 Pairing/ modules, 62 QXY/ modules, and Solution.lean; 72,193 local proof declarations audited in docs/verification/verify.log, every proof module lying in the transitive dependency closure of Solution with zero unused proof files) are proved without sorry or custom axioms, and no proof module imports Challenge.lean. Challenge.lean declares three private question-only axioms (problem₁, problem₂, problem₃) passed directly to the three public target headers; they are absent from Solution.lean and excluded from permitted_axioms.",
+    "sorry_count": 0,
+    "sorry_in_definitions": 0,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "main_results": [
+      {
+        "declaration": "AH.fermions",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "AH.peierls_response",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      },
+      {
+        "declaration": "AH.paired_phases",
+        "file": "Solution.lean",
+        "sorry_count": 0,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "comparator_config": "comparator.json",
+        "literature_dependencies": []
+      }
+    ]
+  },
+  "fidelity": {
+    "divergences": "The on-site attraction parameter U > 0 enters the Hamiltonian with a minus sign (-U ∑_x n_{x↑} n_{x↓}), and all energies and inverse temperatures β = 1/(k_B T) are in physical units (dimensionless inverse temperature in pair-hopping units is β J with J = 2t²/U). Periodic tori have arbitrary integer side length side n = n + 4 ≥ 4 (odd and even parities alike) on ZMod (n + 4), with periodic maximum (ℓ∞) distance R(y - x) = max(rad (y - x)_1, rad (y - x)_2) where rad z = min(z.val, side n - z.val). The Hilbert space Fock X = Bits X × Bits X has full dimension 4^{L^d}, so Z, density, G, uniform, and pairFree use the unrestricted grand-canonical trace over all particle numbers and spin differences without sector projections. The real Jordan–Wigner operators c s x place all spin-up (s = false) modes before all spin-down (s = true) modes using Fintype.equivFin X, attaching the global spin-up parity operator to spin-down annihilators; AH.fermions (CAR) certifies both canonical anticommutation relations on every finite type X. Although free β K = -Real.log (exp ((-β) • K)).trace.re / β and helicity = (L²/|X|) * deriv (deriv (pairFree ...)) 0 invoke Lean/Mathlib's totalized Complex.re, Real.log, and deriv, AH.peierls_response (TwistLaw) explicitly certifies for every finite system and every β > 0 that H is real symmetric, Z > 0, twisted ... false a equals complexify H plus exact single-electron Peierls phase modifications exp(±i a) on both spins along axis i, twisted ... false a is Hermitian with strictly positive real exponential trace and zero imaginary part for all a ∈ ℝ, pairFree has genuine first derivative 0 at 0 (HasDerivAt ... 0 0), and deriv (pairFree ...) is genuinely differentiable at 0 (DifferentiableAt), ensuring that helicity is an actual finite-volume second derivative with pair angle φ = 2 L a. In LowTemperature, the quantifier order is: K ≥ 10²⁵ yields constants c₃, c₂ > 0, α ∈ (0, 1), and ν₀ > 0; each ν ∈ (0, ν₀] gives 0 < target K ν = ν log ⌈K/√ν⌉₊ and a common hopping ratio ε > 0 for both dimensions; each t, U > 0 with t/U < ε gives (a) a temperature-independent side-length threshold l₀(K, ν, t, U) above which PairBounds (strict dilution ρ_d/1,600,000 ≤ ⟨N⟩/V ≤ 525,000 ρ_d and ⟨N⟩/V < 1/2, 3D ODLRO G(x, y) ≥ c₃ ν^{3/2} and uniform ≥ c₃ ν^{3/2}, positivity of power t U β K ν, and 2D algebraic lower and upper bounds) and FluxBounds (lower bound (256 b_d β)⁻¹ - 65,536 J L^d 2^{-L} and upper bound C_d J ρ_d on every axis) hold simultaneously for all β with ν(βJ) ≥ D_K = 10²⁴ + 128·256(K + 1)², and (b) for each fixed finite β in that window, Superfluid gives strictly positive lower bounds (512 b_d β)⁻¹ > 0 on every axis for all sufficiently large L (where the threshold to absorb the exponential remainder 65,536 J L^d 2^{-L} may depend on β), together with 2D limits V * uniform → +∞ and uniform → 0. Because the certified stiffness lower bound scales as 1/β and decreases as β → ∞, no ground-state (T = 0) or temperature-uniform c J ρ_d stiffness lower bound is claimed. Explicit non-claims: weak or intermediate coupling U/t, half-filling charge-density-wave competition, uniqueness or value of critical temperatures, universal BKT stiffness jump (2/π), exact decay exponents, sharpness of numerical constants, and construction of infinite-volume KMS states. Every proof module in the repository (all 2,630 modules: Solution.lean plus 2,567 Pairing/ and 62 QXY/ modules) lies in Solution's transitive dependency closure (zero unused proof files) and is compiled and axiom-audited under [propext, Classical.choice, Quot.sound]. Independent Python checks in scripts/{electron,records,exact}.py test finite-system conventions and lie outside comparator.json."
+  },
+  "review": {
+    "status": "self-assessed",
+    "notes": "Verified cleanly from scratch on an x86-64 Linux host on 2026-12-29 UTC directly on this exact 2,631-file Lean tree (zero unused proof modules) via VERIFY_JOBS=4 scripts/verify.sh (cold single-pass build of all 2,631 Lean files / 12,263 Lake jobs in 1h40m00s, peak RSS ~5.35 GiB, full 2,630-module / 72,193-declaration axiom audit, and three independent Python convention and rational-matrix checks), an independent canonical-alias Challenge export check (76,259,023 identical export bytes on the byte-identical Challenge.lean), and scripts/compare.sh (Lake Comparator inside bubblewrap accepted by both con-ron --jobs=2 --verified [67,913 exported declarations] and Lean 4.36.0's default kernel; exit status 0, 2m46.52s wall time, peak RSS ~1.38 GiB). 100% of Lean source across all 2,631 .lean files is byte-for-byte identical to the Linux-verified build, confirmed by lean-sha256 and code-only-lean-sha256 in scripts/check.py --manifest. These checks constitute a local self-assessment rather than hosted Palomar certification or independent peer review. See docs/Verification.md for complete records."
+  },
+  "alignment": {
+    "targets": [
+      "AH.fermions",
+      "AH.peierls_response",
+      "AH.paired_phases"
+    ]
+  }
+}

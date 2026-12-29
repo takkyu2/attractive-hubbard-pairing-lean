@@ -1,0 +1,16 @@
+Tue Dec 29 07:12:33 UTC 2026
+Standalone challenge under canonical alias and project build
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+fce1aa49c8391c1c17b11c55914c87861c5a07ece55c1c26de97ba154c8325a5  Challenge.lean
+Published as PalomarCanonicaldc0989a8e703c2d818e57630.Challenge
+All dependency revisions match the Lake manifest
+Compile the 228-line question directly with only toolchain and manifest packages
+Compare the question exports only
+  1429010  76259023 canonical.ndjson
+  1429010  76259023 project.ndjson
+  2858020 152518046 total
+af5dfee7c2c2e973bc31b52eaf2ed25832d111ab81a9341e67275a35ae34e7de  canonical.ndjson
+af5dfee7c2c2e973bc31b52eaf2ed25832d111ab81a9341e67275a35ae34e7de  project.ndjson
+Identical question export bytes
+Tue Dec 29 07:12:54 UTC 2026
+Exit code 0

@@ -1,0 +1,99 @@
+module
+
+public import Pairing.ShieldDistance
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+
+/-! # The observation label shortcut cannot further shorten the coarse distance -/
+
+@[expose] public section
+noncomputable section
+open Classical Finset
+namespace AH.Census.Group.Heat.Motion
+open Records Sweep Wick.Clock Sweep.Panel Spectral Function Stopping
+
+namespace Passage
+variable {I B C X J J' : Type} [Fintype I] [Fintype B] [Fintype C]
+  [Fintype X] [AddCommGroup X] {δ : I → X}
+  {x y e f : X} {p : Bool → X} {s : Option Bool}
+  {d : B → ℕ} {d' : C → ℕ} {u : B → ℝ} {u' : C → ℝ}
+  {P Q : X → X → Word B I → Prop} {P' Q' : X → X → Word C I → Prop}
+  {m L k N : ℕ} {σ H D Z η ε c : ℝ}
+
+open AH.Fibre AH.Fibre.Lane
+variable {ι Y : Type} {n : ℕ} {A : B → Bin n} {A' : C → Bin n}
+    [Nonempty J] [Nonempty J'] {v v' : Route X I A A'}
+    {i j : ι} {l l' : Pick Y} {w : ι → Option Bool} {r : ι ≃ Y}
+    {f₀ : ι → Route X I A A'} {S : Finset ι}
+
+namespace Table
+variable (M : Table δ A A' ι Y J J')
+local notation "a₀" => M.a i l
+
+variable [Fintype ι] [Fintype Y]
+
+open Wick.Clock.ArrayCore
+variable {T T' : Record X (side n)} {V : Finset (Block X I n)} {S₁ S₂ : Finset (Coord n)}
+    {t U μ β E E₁ E₂ l₁ l₂ : ℝ} {h R : ℕ} {P₀ : Finset X}
+
+open Pulse
+variable {w' : ι → Option Bool} {r' : ι ≃ Y} {f₁ : ι → Route X I A A'}
+  {base₀ : Finset (Block X I n)} {L₀ L₁ : ι → Pick Y}
+
+namespace Recorder
+variable {M} (g : Recorder M T S₁ S₂ t β)
+
+variable {C₀ : Socket ι Y (Strip X I (side n))} {D₁ : Socket ι Y (Node X I (side n))}
+    {stock₀ : Finset (Strip X I (side n))} {φ : Node X I (side n) → ℝ}
+
+variable {τ₀ τ₁ τ₂ : Stamp (side n) (Sweep.width X I)}
+    {τ : Traffic B X} {τ' : Traffic C X} {a : Dial n X J} {z : Word B I}
+
+variable {G : Finset (Strip X I (side n))} {i₀ : I}
+
+variable {G₁ G₂ : Finset (Strip X I (side n))} {q₃ q₂ : Block X I n}
+    {s₀ s₁ s₂ : Strip X I (side n)} {D₃ : Ends (Strip X I (side n))}
+    {D₂ : Ends (Node X I (side n))} {w₀ : Node X I (side n)}
+
+variable {Ω : Type} {π : X → Ω} {ρ : Ω → Ω → ℕ} {r₁ r₂ r₃ r₄ : ℕ} {o : Ω}
+
+variable [Fintype J] [Fintype J'] {K : ℕ}
+  {κ κ' : Type} [Fintype κ] [Fintype κ'] {blocks : κ → Block X I n}
+  {blocks' : κ' → Block X I n} {H₀ H₁ : GibbsTrace.SqR (Node X I (side n))}
+
+variable {Y₇ : Finset (Coord m)} {Y₈ Y₉ : Finset (Beacon.Label m X)}
+  {k₀ : ℕ} {p₀ : Bool → Beacon.Label m X} {a₀₀ : ℝ}
+
+variable {l₀ : ℕ} {grid₀ : Spectral.Grid δ (side l₀)} {z₀ z₁ : Beacon.Label m X}
+local notation "𝘈" => Beacon.length (m := m) grid₀
+local notation "𝘉" => Veil.route 𝘈 p₀
+
+omit [Fintype X] in
+theorem contracted (hm : Veil.Measure ρ) (hs : (∀ x y, nextTo δ x y → ρ (π x) (π y) ≤ 1)) (hp : (∀ b, ρ (π (Prod.snd (p₀ b))) (π (Prod.snd (p₀ (!b)))) = 0)) (z z' : Beacon.Label m X) :
+    ρ (π z.2) (π z'.2) ≤ 𝘉 z z' := by
+  have d (u v : Beacon.Label m X) : ρ (π u.2) (π v.2) ≤ 𝘈 u v :=
+    (metric_bound hm hs grid₀ _ _).trans (Nat.le_add_right ..)
+  have h (u : Beacon.Label m X) : ρ (π u.2) (π (p₀ false).2) ≤ Veil.port 𝘈 p₀ u := by
+    refine le_min (d u _) ((hm.tri _ (π (p₀ true).2) _).trans ?_)
+    rw [show ρ (π (p₀ true).2) (π (p₀ false).2) = 0 from hp true,add_zero]
+    exact d u _
+  refine le_min (d _ _) ((hm.tri _ (π (p₀ false).2) _).trans ?_)
+  rw [hm.symm _ (π z'.2)]
+  exact Nat.add_le_add (h z) (h z')
+
+omit [AddCommGroup X] in
+theorem through_sub (h : Pulse.through stock₀ w₀) (hh : ∀ s ∈ stock₀, s.site = w₀.2 → s ∈ G) :
+    Pulse.through G w₀ := by
+  have he (u : Node X I (side n)) (hu : u ∈ covered stock₀) (hs : u.2 = w₀.2) :
+      u ∈ covered G := by
+    obtain ⟨s,hg,hd⟩ := hu
+    exact ⟨s,hh s hg ((holds_iff.mp hd).1.trans hs),hd⟩
+  obtain ⟨ha,y,hy,hb,hc⟩ := h
+  exact ⟨he _ ha rfl,y,he _ hy hb,hb,hc⟩
+
+end Recorder
+
+end Table
+end Passage
+end AH.Census.Group.Heat.Motion
